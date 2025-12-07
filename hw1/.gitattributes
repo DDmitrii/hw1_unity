@@ -1,0 +1,17 @@
+# Unity YAML files (text mode + merge driver)
+*.cs                           text diff=csharp
+*.cginc                        text
+*.shader                       text
+*.mat                          merge=unityyamlmerge text
+*.anim                         merge=unityyamlmerge text
+*.unity                        merge=unityyamlmerge text
+*.prefab                       merge=unityyamlmerge text
+*.physicsMaterial2D            merge=unityyamlmerge text
+*.physicsMaterial              merge=unityyamlmerge text
+*.asset                        merge=unityyamlmerge text
+*.meta                         merge=unityyamlmerge text
+*.controller                   merge=unityyamlmerge text
+
+# Бинарные файлы Unity (не трогаем)
+[Oo]bj/                        binary
+[Ll]ibrary/                    binary
