@@ -14,9 +14,18 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private LayerMask groundMask = 1;  
     [SerializeField] private float groundCheckDistance = 0.4f;
 
+    [Header("Difficulty")]
+    [SerializeField] private float speedIncreasePerSecond = 0.2f;
+    [SerializeField] private float maxForwardSpeed = 20f;
+
     [Header("Health")]
     [SerializeField] private int maxHealth = 3;
     [SerializeField] private int currentHealth;
+
+    [Header("Invincibility")]
+    [SerializeField] private float invincibleDuration = 3f;
+    private bool isInvincible;
+    private float invincibleTimer;
 
     private Rigidbody rb;
     private bool isGrounded;
@@ -32,6 +41,36 @@ public class PlayerController : MonoBehaviour
     {
         CheckGrounded();
         HandleInput();
+        UpdateInvincibility();
+        UpdateDifficulty();
+    }
+
+    private void UpdateInvincibility()
+    {
+        if (!isInvincible) return;
+
+        invincibleTimer -= Time.deltaTime;
+        if (invincibleTimer <= 0f)
+            isInvincible = false;
+    }
+
+    private void UpdateDifficulty()
+    {
+        forwardSpeed = Mathf.Min(
+            maxForwardSpeed,
+            forwardSpeed + speedIncreasePerSecond * Time.deltaTime
+        );
+    }
+
+    public void Heal(int amount)
+    {
+        currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
+    }
+
+    public void MakeInvincible(float duration)
+    {
+        isInvincible = true;
+        invincibleTimer = duration;
     }
 
     private void FixedUpdate()
@@ -103,6 +142,8 @@ public class PlayerController : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        if (isInvincible) return;
+
         currentHealth -= damage;
         if (currentHealth <= 0)
         {
